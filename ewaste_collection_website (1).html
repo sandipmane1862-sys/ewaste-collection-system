@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart E-Waste Collection System | PCCoE</title>
+
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#eef2f3}
+header{background:#0a7d5e;color:white;text-align:center;padding:25px}
+nav{background:#064b3a;text-align:center;padding:10px}
+nav a{color:white;text-decoration:none;margin:0 15px;font-weight:bold}
+.container{max-width:1000px;margin:auto;padding:25px}
+.card{background:white;padding:25px;margin-bottom:25px;border-radius:10px;box-shadow:0 5px 12px rgba(0,0,0,0.1)}
+h2{color:#0a7d5e}
+input,select,textarea{width:100%;padding:10px;margin-top:6px;margin-bottom:15px;border-radius:6px;border:1px solid #ccc}
+button{background:#0a7d5e;color:white;border:none;padding:12px 18px;border-radius:6px;cursor:pointer}
+button:hover{background:#06634a}
+.counter{font-size:26px;font-weight:bold;color:#0a7d5e}
+.certificate{display:none;border:5px solid #0a7d5e;padding:30px;text-align:center;background:#ffffff}
+footer{background:#064b3a;color:white;text-align:center;padding:15px;margin-top:30px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Smart E-Waste Collection System</h1>
+<p>Pimpri Chinchwad College of Engineering (PCCoE)</p>
+<p>Course: E-Waste Management | Faculty Guide: Miss Anushree Chandragade</p>
+</header>
+
+<nav>
+<a href="#about">About</a>
+<a href="#donate">Donate E-Waste</a>
+<a href="#value">Urban Mining Value</a>
+<a href="#team">Team</a>
+</nav>
+
+<div class="container">
+
+<div class="card" id="about">
+<h2>About the Project</h2>
+<p>This platform helps citizens responsibly dispose electronic waste like mobiles, laptops, batteries and chargers. The system connects donors with e-waste collection teams and supports recycling and urban mining of valuable materials.</p>
+
+<p class="counter">Total E-Waste Collected: <span id="kg">0</span> kg</p>
+</div>
+
+<div class="card" id="donate">
+<h2>E-Waste Donation Form</h2>
+<form onsubmit="submitForm(event)">
+
+<label>Name</label>
+<input id="name" required>
+
+<label>Phone</label>
+<input id="phone" required>
+
+<label>Address</label>
+<textarea id="address" required></textarea>
+
+<label>E-Waste Type</label>
+<select id="waste">
+<option>Mobile</option>
+<option>Laptop</option>
+<option>Battery</option>
+<option>Charger</option>
+<option>Other Electronics</option>
+</select>
+
+<label>Weight (kg)</label>
+<input id="weight" type="number" required>
+
+<button type="submit">Submit Donation</button>
+</form>
+</div>
+
+<div class="card" id="value">
+<h2>Urban Mining Value Calculator</h2>
+<p>This calculator estimates approximate value recovered from electronic waste materials.</p>
+
+<label>E-Waste Weight (kg)</label>
+<input id="calcWeight" type="number">
+
+<button onclick="calculateValue()">Calculate Value</button>
+
+<p id="valueResult"></p>
+</div>
+
+<div class="certificate" id="certificate">
+<h2>Certificate of Appreciation</h2>
+<p>This certificate is proudly awarded to</p>
+
+<h1 id="certName" style="color:#0a7d5e"></h1>
+
+<p>for contributing to environmental sustainability by donating electronic waste for responsible recycling.</p>
+
+<p><b>Project:</b> Smart E-Waste Collection System</p>
+<p>Pimpri Chinchwad College of Engineering (PCCoE)</p>
+
+<img src="signature.png" style="width:200px;margin-top:20px">
+
+<p><b>Authorized by</b></p>
+<p>Sanket Navnath Kemdarne</p>
+
+<button onclick="window.print()">Download Certificate</button>
+</div>
+
+<div class="card" id="team">
+<h2>Project Team</h2>
+
+<p><b>Sanket Kemdarne</b></p>
+<p>Mobile: 8080226113</p>
+<p>Email: sanketkemdarne@gmail.com</p>
+
+<br>
+
+<p><b>Sandip Mane</b></p>
+<p>Mobile: 9552661862</p>
+<p>Email: sandipmane1862@gmail.com</p>
+
+<p>Department: Mechanical Engineering</p>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Smart E-Waste Collection System | Sustainable Recycling Initiative</p>
+</footer>
+
+<script>
+
+function submitForm(e){
+
+e.preventDefault();
+
+let name=document.getElementById("name").value
+let phone=document.getElementById("phone").value
+let waste=document.getElementById("waste").value
+let weight=document.getElementById("weight").value
+let address=document.getElementById("address").value
+
+let total=document.getElementById("kg")
+
+total.innerText=parseInt(total.innerText)+parseInt(weight)
+
+let message=`New E-Waste Donation
+
+Name: ${name}
+Phone: ${phone}
+Waste: ${waste}
+Weight: ${weight} kg
+Address: ${address}`
+
+let whatsapp="https://wa.me/918080226113?text="+encodeURIComponent(message)
+
+window.open(whatsapp,'_blank')
+
+document.getElementById("certName").innerText=name
+
+document.getElementById("certificate").style.display="block"
+
+}
+
+function calculateValue(){
+
+let w=document.getElementById("calcWeight").value
+
+let copper=w*400
+let gold=w*50
+
+let value=copper+gold
+
+let text=`Estimated Material Value ≈ ₹${value}`
+
+
+document.getElementById("valueResult").innerText=text
+
+}
+
+</script>
+
+</body>
+</html>
